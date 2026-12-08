@@ -1,3 +1,4 @@
+
 name: my_first_pipeline
 
 on:
@@ -11,8 +12,10 @@ jobs:
 
     steps:
       - name: download source code
-      - uses: actions/checkout@v4
+        uses: actions/checkout@v4
+
       - name: welcome message
-      - run: echo "hello"
+        run: echo "hello"
+
       - name: display files
-      - run: ls
+        run: ls
