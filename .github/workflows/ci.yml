@@ -22,3 +22,6 @@ jobs:
 
       - name: Display success message
         run: echo "Website validation successful!"
+
+      - name: Check company name
+        run: grep -q "CloudTech Solutions" index.html
