@@ -1,0 +1,24 @@
+
+name: Company Website CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate-website:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Check HTML file
+        run: test -f index.html
+
+      - name: Check CSS file
+        run: test -f style.css
+
+      - name: Display success message
+        run: echo "Website validation successful!"
