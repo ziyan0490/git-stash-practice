@@ -1,13 +1,16 @@
-
-name: Company Website CI
+name: Company Website CI/CD
 
 on:
   push:
     branches:
       - main
 
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
-  validate-website:
+  deploy-website:
     runs-on: ubuntu-latest
 
     steps:
@@ -20,8 +23,19 @@ jobs:
       - name: Check CSS file
         run: test -f style.css
 
-      - name: Display success message
-        run: echo "Website validation successful!"
-
       - name: Check company name
         run: grep -q "CloudTech Solutions" index.html
+
+      - name: Display validation success
+        run: echo "Website validation successful!"
+
+      - name: Connect to AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ap-south-1
+
+      - name: Deploy website to S3
+        run: |
+          aws s3 cp index.html s3://web-ziyan-s3/
+          aws s3 cp style.css s3://web-ziyan-s3/
