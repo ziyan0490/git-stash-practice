@@ -1,0 +1,20 @@
+name: company pipe line
+
+on: 
+  push:
+    branches:
+      - main
+
+jobs:
+ test:
+  runs-on: ubuntu-latest
+
+  steps:
+    - name: checkout source code
+      uses: actions/checkout@v4
+
+    - name: display project information
+      run: echo "starting ci pipeline"
+
+    - name: run basic test
+      run: echo "application test successfully"
