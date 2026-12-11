@@ -46,3 +46,8 @@ jobs:
 
       - name: Verify S3 deployment
         run: aws s3 ls s3://web-ziyan-s3/
+
+      - name: Verify live website
+        run: |
+          curl -fsS http://web-ziyan-s3.s3-website.ap-south-1.amazonaws.com | grep -q "CloudTech Solutions"
+          echo "Website health check successful!"
