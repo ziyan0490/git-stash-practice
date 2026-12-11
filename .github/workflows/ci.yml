@@ -26,8 +26,7 @@ jobs:
       - name: Check company name
         run: grep -q "CloudTech Solutions" index.html
 
-      - name: Simulate validation failure
-        run: exit 1
+     
 
       - name: Display validation success
         run: echo "Website validation successful!"
