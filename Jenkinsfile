@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -36,28 +35,41 @@ pipeline {
                                  fingerprint: true
             }
         }
+
         stage('Use Credentials') {
-    steps {
-        withCredentials([
-            string(
-                credentialsId: 'demo-token',
-                variable: 'DEMO_TOKEN'
-            )
-        ]) {
-            sh 'echo "Credential loaded successfully"'
+            steps {
+                withCredentials([
+                    string(
+                        credentialsId: 'demo-token',
+                        variable: 'DEMO_TOKEN'
+                    )
+                ]) {
+                    sh 'echo "Credential loaded successfully"'
+                }
+            }
+        }
+
+        stage('Workspace Inspection') {
+            steps {
+                echo 'Checking Jenkins workspace'
+                sh 'pwd'
+                sh 'ls -la'
+            }
         }
     }
-}
-    }
-
 
     post {
         success {
-            echo 'Pipeline successfully!'
+            echo 'Pipeline successful!'
         }
 
         failure {
             echo 'Pipeline failed!'
+        }
+
+        always {
+            cleanWs()
+            echo 'Workspace cleaned successfully!'
         }
     }
 }
