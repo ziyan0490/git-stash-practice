@@ -36,7 +36,20 @@ pipeline {
                                  fingerprint: true
             }
         }
+        stage('Use Credentials') {
+    steps {
+        withCredentials([
+            string(
+                credentialsId: 'demo-token',
+                variable: 'DEMO_TOKEN'
+            )
+        ]) {
+            sh 'echo "Credential loaded successfully"'
+        }
     }
+}
+    }
+
 
     post {
         success {
