@@ -20,7 +20,17 @@ pipeline {
             }
         }
     }
-
+        stage('Package') {
+    steps {
+        sh 'zip -r cloudtech-website.zip index.html style.css'
+    }
+}
+    stage('Archive') {
+    steps {
+        archiveArtifacts artifacts: 'cloudtech-website.zip',
+                         fingerprint: true
+    }
+}
     post {
         success {
             echo 'Pipeline successful!'
