@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -11,26 +12,32 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building CloudTech website'
+                sh 'ls -la'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Testing website'
+                sh 'test -f index.html'
+                sh 'test -f style.css'
+                echo 'Website testing successful!'
+            }
+        }
+
+        stage('Package') {
+            steps {
+                sh 'zip -r cloudtech-website.zip index.html style.css'
+            }
+        }
+
+        stage('Archive') {
+            steps {
+                archiveArtifacts artifacts: 'cloudtech-website.zip',
+                                 fingerprint: true
             }
         }
     }
-        stage('Package') {
-    steps {
-        sh 'zip -r cloudtech-website.zip index.html style.css'
-    }
-}
-    stage('Archive') {
-    steps {
-        archiveArtifacts artifacts: 'cloudtech-website.zip',
-                         fingerprint: true
-    }
-}
+
     post {
         success {
             echo 'Pipeline successful!'
