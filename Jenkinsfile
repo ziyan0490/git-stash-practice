@@ -1,7 +1,8 @@
+
 pipeline {
-    agent {  
-            label 'linux'
-      }
+    agent {
+        label 'linux'
+    }
 
     stages {
         stage('Checkout') {
@@ -17,11 +18,21 @@ pipeline {
             }
         }
 
-        stage('Test') {
-            steps {
-                sh 'test -f index.html'
-                sh 'test -f style.css'
-                echo 'Website testing successful!'
+        stage('Parallel Tests') {
+            parallel {
+                stage('HTML Test') {
+                    steps {
+                        sh 'test -f index.html'
+                        echo 'HTML test passed!'
+                    }
+                }
+
+                stage('CSS Test') {
+                    steps {
+                        sh 'test -f style.css'
+                        echo 'CSS test passed!'
+                    }
+                }
             }
         }
 
