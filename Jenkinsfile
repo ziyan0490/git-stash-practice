@@ -43,9 +43,24 @@ pipeline {
             }
         }
 
-        stage('Package') {
+        stage('Stash Files') {
             steps {
                 sh 'zip -r cloudtech-website.zip index.html style.css'
+
+                stash name: 'website-files',
+                      includes: 'cloudtech-website.zip'
+
+                echo 'Website files stashed successfully!'
+            }
+        }
+
+        stage('Unstash Files') {
+            steps {
+                unstash 'website-files'
+
+                sh 'ls -lh cloudtech-website.zip'
+
+                echo 'Website files retrieved successfully!'
             }
         }
 
