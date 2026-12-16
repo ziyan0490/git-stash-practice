@@ -23,14 +23,21 @@ pipeline {
                 stage('HTML Test') {
                     steps {
                         sh 'test -f index.html'
-                        echo 'HTML test passed!'
+                        echo 'HTML test successful!'
                     }
                 }
 
                 stage('CSS Test') {
                     steps {
                         sh 'test -f style.css'
-                        echo 'CSS test passed!'
+                        echo 'CSS test successful!'
+                    }
+                }
+
+                stage('Workspace Test') {
+                    steps {
+                        sh 'pwd'
+                        echo 'Workspace test successful!'
                     }
                 }
             }
@@ -70,26 +77,17 @@ pipeline {
             }
         }
 
-        stage('Approval') {
+        stage('Production Approval') {
             steps {
-                input message: 'Approve production deployment?'
+                input message: 'Approve production deployment?',
+                      ok: 'Proceed'
             }
         }
 
-        stage('Production Deploy') {
-            when {
-                branch 'main'
-            }
-
-            options {
-                timeout(time: 2, unit: 'MINUTES')
-            }
-
+        stage('Deploy') {
             steps {
-                retry(3) {
-                    echo 'Attempting deployment...'
-                    sh 'echo "Deployment successful!"'
-                }
+                echo 'Production deployment approved!'
+                echo 'Deployment stage completed!'
             }
         }
     }
