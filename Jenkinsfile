@@ -70,6 +70,12 @@ pipeline {
             }
         }
 
+        stage('Approval') {
+            steps {
+                input message: 'Approve production deployment?'
+            }
+        }
+
         stage('Production Deploy') {
             when {
                 branch 'main'
