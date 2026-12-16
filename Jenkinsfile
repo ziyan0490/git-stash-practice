@@ -69,6 +69,23 @@ pipeline {
                 sh 'ls -la'
             }
         }
+
+        stage('Production Deploy') {
+            when {
+                branch 'main'
+            }
+
+            options {
+                timeout(time: 2, unit: 'MINUTES')
+            }
+
+            steps {
+                retry(3) {
+                    echo 'Attempting deployment...'
+                    sh 'echo "Deployment successful!"'
+                }
+            }
+        }
     }
 
     post {
